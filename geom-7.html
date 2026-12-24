@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Проверочная работа по геометрии • 7 класс (1 полугодие)</title>
+  <style>
+    :root {
+      --zenit-blue: #00549F;
+      --zenit-sky: #00AEEF;
+      --zenit-dark: #0B2545;
+      --zenit-bg: #F0F8FF;
+      --card-bg: #FFFDF7;
+      --danger: #D93025;
+      --success: #188038;
+      --border: #B6DCFE;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #E3F2FD 0%, #F0F8FF 50%, #D6ECFF 100%);
+      color: var(--zenit-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      user-select: none;
+    }
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 84, 159, 0.14);
+      border: 2px solid var(--zenit-sky);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(90deg, var(--zenit-dark) 0%, var(--zenit-blue) 65%, var(--zenit-sky) 100%);
+      color: #FFFFFF;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-title h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .header-title p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+    .status-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge.warn {
+      background: #FFF3CD;
+      color: #856404;
+      border-color: #FFEEBA;
+    }
+    .badge.danger {
+      background: #F8D7DA;
+      color: #721C24;
+      border-color: #F5C6CB;
+    }
+    .content {
+      padding: 24px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 540px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--zenit-blue);
+      font-size: 0.95rem;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: var(--card-bg);
+      color: var(--zenit-dark);
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--zenit-blue);
+    }
+    .variants-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 600px) {
+      .variants-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    .var-btn {
+      padding: 10px 4px;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+      color: var(--zenit-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .var-btn:hover {
+      border-color: var(--zenit-sky);
+      background: #E1F2FE;
+    }
+    .var-btn.selected {
+      background: var(--zenit-blue);
+      color: #FFFFFF;
+      border-color: var(--zenit-blue);
+      box-shadow: 0 3px 8px rgba(0, 84, 159, 0.3);
+    }
+    .rules-box {
+      background: #F4F9FF;
+      border-left: 4px solid var(--zenit-blue);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .rules-box ul {
+      margin-left: 20px;
+      margin-top: 6px;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 540px) {
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, var(--zenit-blue), var(--zenit-sky));
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 16px rgba(0, 84, 159, 0.28);
+    }
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+    .btn-skip {
+      width: 100%;
+      padding: 14px 16px;
+      background: #F1F5F9;
+      color: #475569;
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-skip:hover {
+      background: #E2E8F0;
+      color: #1E293B;
+      border-color: #94A3B8;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .station-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #E1F2FE;
+    }
+    .station-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .station-tag {
+      background: var(--zenit-blue);
+      color: #FFF;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .attempts-tag {
+      background: #E1F2FE;
+      color: var(--zenit-dark);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .attempts-tag.low {
+      background: #FCE8E6;
+      color: var(--danger);
+      border-color: #F6AEA9;
+    }
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 28px;
+      height: 8px;
+      border-radius: 4px;
+      background: #DCEEFF;
+    }
+    .dot.done {
+      background: var(--success);
+    }
+    .dot.failed {
+      background: var(--danger);
+    }
+    .dot.skipped {
+      background: #94A3B8;
+    }
+    .dot.active {
+      background: var(--zenit-sky);
+    }
+    .task-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .task-prompt {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--zenit-dark);
+      line-height: 1.45;
+    }
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .feedback.err {
+      background: #FCE8E6;
+      color: var(--danger);
+      border: 1px solid #F6AEA9;
+    }
+    .feedback.ok {
+      background: #E6F4EA;
+      color: var(--success);
+      border: 1px solid #A8DAB5;
+    }
+    .feedback.skip {
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+    }
+    .choice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .choice-item:hover {
+      border-color: var(--zenit-sky);
+      background: #F4FAFF;
+    }
+    .choice-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--zenit-blue);
+      transform: scale(1.2);
+    }
+    .crit-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 540px) {
+      .crit-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .result-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+    .result-box h2 {
+      color: var(--zenit-blue);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .grade-pill {
+      display: inline-block;
+      margin: 14px 0;
+      padding: 12px 28px;
+      border-radius: 12px;
+      background: var(--zenit-blue);
+      color: #FFFFFF;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    .summary-table th, .summary-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+    .summary-table th {
+      background: #E1F2FE;
+      color: var(--zenit-dark);
+    }
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      border: 3px solid var(--danger);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+    .modal-box.info-modal {
+      border-color: var(--zenit-blue);
+    }
+    .modal-box h3 {
+      color: var(--danger);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .modal-box.info-modal h3 {
+      color: var(--zenit-blue);
+    }
+    .modal-box p {
+      font-size: 0.98rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-title">
+      <h1>ПРОВЕРОЧНАЯ РАБОТА ПО ГЕОМЕТРИИ</h1>
+      <p>Итоговый контроль за 1 полугодие • 7 класс (40 вариантов)</p>
+    </div>
+    <div class="status-bar">
+      <div class="badge" id="exitBadge">Выходы: 0/3</div>
+      <div class="badge" id="timerBadge">40:00</div>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="content" id="startScreen">
+    <div class="form-row">
+      <div>
+        <label for="studentName">Фамилия и Имя ученика:</label>
+        <input type="text" id="studentName" placeholder="Например: Иванов Иван" autocomplete="off" />
+      </div>
+      <div>
+        <label for="studentClass">Класс:</label>
+        <input type="text" id="studentClass" placeholder="Например: 7А" autocomplete="off" />
+      </div>
+    </div>
+
+    <label>Нажмите на номер вашего варианта (с печатного листа):</label>
+    <div class="variants-grid" id="variantsGrid"></div>
+
+    <div class="rules-box">
+      <strong>Правила выполнения работы:</strong> решайте задачи на печатном бланке и вводите ответы по шагам.
+      <ul>
+        <li><strong>Попытки:</strong> на каждое задание даётся <strong>3 попытки</strong>. После 3-й неверной попытки задание автоматически закрывается с <strong>0 баллов</strong>.</li>
+        <li><strong>Пропуск:</strong> если задание вызывает затруднение, можно нажать <strong>«Пропустить задание»</strong> (0 баллов).</li>
+        <li><strong>Шкала оценок (макс. 11 б.):</strong> «5» — 10–11 б.; «4» — 8–9 б.; «3» — 6–7 б.; «2» — 0–5 б.</li>
+        <li><strong>1-й выход со вкладки:</strong> последнее предупреждение.</li>
+        <li><strong>2-й выход со вкладки:</strong> снижение итоговой отметки на <strong>1 балл</strong>.</li>
+        <li><strong>3-й выход со вкладки:</strong> автоматическая блокировка работы и отметка <strong>«2»</strong>!</li>
+      </ul>
+    </div>
+
+    <div id="startError" class="feedback err hidden" style="margin-bottom: 14px;"></div>
+    <button class="btn-primary" id="startBtn">🔓 Начать работу (40 минут)</button>
+  </div>
+
+  <!-- TASK SCREEN -->
+  <div class="content hidden" id="quizScreen">
+    <div class="station-header">
+      <div class="station-meta">
+        <div class="station-tag" id="stationTitle">Задание 1 из 6 • Вариант №1</div>
+        <div class="attempts-tag" id="attemptsTag">Попыток осталось: 3 из 3</div>
+      </div>
+      <div class="progress-dots" id="progressDots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <div class="task-prompt" id="taskPrompt"></div>
+      <div id="inputArea"></div>
+      <div id="taskFeedback" class="feedback hidden"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="checkBtn">Проверить ответ →</button>
+      <button type="button" class="btn-skip" id="skipBtn">Пропустить задание</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="content hidden" id="resultScreen">
+    <div class="result-box">
+      <h2 id="resultHeading">🎉 Проверочная работа завершена!</h2>
+      <p id="resultSub">Все задания проверены. Не забудьте сдать печатный бланк с чертежами и доказательствами учителю.</p>
+      <div class="grade-pill" id="finalScoreBadge">Баллы: 11 / 11 • Предв. отметка: «5»</div>
+      <div style="font-size: 0.88rem; color: #475569; margin-bottom: 6px;">
+        Шкала: «5» — 10–11 б. | «4» — 8–9 б. | «3» — 6–7 б. | «2» — 0–5 б.
+      </div>
+      <div id="sendStatus" style="margin: 10px 0; font-weight: 600; color: var(--zenit-blue);">
+        ⏳ Отправка результата в ведомость учителя...
+      </div>
+      <table class="summary-table" id="summaryTable">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Задание</th>
+            <th>Статус</th>
+            <th>Баллы</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- EXIT WARNING MODAL -->
+<div class="modal-overlay hidden" id="exitModal">
+  <div class="modal-box">
+    <h3>🚨 ОБНАРУЖЕН ВЫХОД СО СТРАНИЦЫ!</h3>
+    <p id="exitModalText"></p>
+    <button class="btn-primary" id="closeModalBtn">Понятно, вернуться к заданию</button>
+  </div>
+</div>
+
+<!-- SKIP CONFIRM MODAL -->
+<div class="modal-overlay hidden" id="skipModal">
+  <div class="modal-box info-modal">
+    <h3>Пропустить текущее задание?</h3>
+    <p>Вы не сможете вернуться к этому заданию позже, и за него будет начислено <strong>0 баллов</strong>.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="cancelSkipBtn">Решать дальше</button>
+      <button type="button" class="btn-skip" id="confirmSkipBtn">Да, пропустить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzq27aAbQKBvF7tEDLtHzXsZHaXP209sB5PqQ93K0f3byzuGdvJisTtVH-ni6_Yw-8p/exec";
+
+  const VARIANTS = {"1": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка MK (в см, только число):", "ans": [8]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [42, 138]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы BM (в см, только число):", "ans": [5]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠AOC, затем ∠BOC в градусах (два числа через пробел):", "ans": [30, 15]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [7]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "2": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DE (в см, только число):", "ans": [18]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [79, 101]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [9, 13, 13]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠MOK, затем ∠NOK в градусах (два числа через пробел):", "ans": [26, 44]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [96]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "3": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка CB (в см, только число):", "ans": [14]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [44, 136]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы EP (в см, только число):", "ans": [7]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠COE, затем ∠DOE в градусах (два числа через пробел):", "ans": [68, 17]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [11]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "4": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка TR (в см, только число):", "ans": [8]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [77, 103]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [9, 9, 15]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠KLM, затем ∠MLP в градусах (два числа через пробел):", "ans": [28, 50]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [10]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "5": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка KM (в см, только число):", "ans": [4]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [46, 134]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы QS (в см, только число):", "ans": [9]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠XYT, затем ∠TYZ в градусах (два числа через пробел):", "ans": [38, 19]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [99]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "6": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка SO (в см, только число):", "ans": [30]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [75, 105]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [13, 21, 21]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠AOC, затем ∠BOC в градусах (два числа через пробел):", "ans": [30, 56]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [14]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "7": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DC (в см, только число):", "ans": [18]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [48, 132]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы BM (в см, только число):", "ans": [11]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠MOK, затем ∠NOK в градусах (два числа через пробел):", "ans": [84, 21]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [13]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "8": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка YZ (в см, только число):", "ans": [12]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [73, 107]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [16, 16, 19]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠COE, затем ∠DOE в градусах (два числа через пробел):", "ans": [32, 62]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [102]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "9": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка MK (в см, только число):", "ans": [14]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [50, 130]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы EP (в см, только число):", "ans": [13]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠KLM, затем ∠MLP в градусах (два числа через пробел):", "ans": [46, 23]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [17]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "10": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DE (в см, только число):", "ans": [15]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [71, 109]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [17, 22, 22]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠XYT, затем ∠TYZ в градусах (два числа через пробел):", "ans": [34, 68]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [16]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "11": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка CB (в см, только число):", "ans": [22]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [52, 128]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы QS (в см, только число):", "ans": [6]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠AOC, затем ∠BOC в градусах (два числа через пробел):", "ans": [100, 25]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [105]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "12": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка TR (в см, только число):", "ans": [7]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [69, 111]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [6, 6, 13]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠MOK, затем ∠NOK в градусах (два числа через пробел):", "ans": [36, 74]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [20]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "13": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка KM (в см, только число):", "ans": [10]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [54, 126]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы BM (в см, только число):", "ans": [8]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠COE, затем ∠DOE в градусах (два числа через пробел):", "ans": [54, 27]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [7]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "14": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка SO (в см, только число):", "ans": [27]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [67, 113]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [11, 20, 20]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠KLM, затем ∠MLP в градусах (два числа через пробел):", "ans": [38, 80]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [108]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "15": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DC (в см, только число):", "ans": [26]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [56, 124]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы EP (в см, только число):", "ans": [10]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠XYT, затем ∠TYZ в градусах (два числа через пробел):", "ans": [116, 29]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [9]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "16": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка YZ (в см, только число):", "ans": [11]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [65, 115]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [13, 13, 17]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠AOC, затем ∠BOC в градусах (два числа через пробел):", "ans": [40, 86]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [10]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "17": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка MK (в см, только число):", "ans": [5]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [58, 122]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы QS (в см, только число):", "ans": [12]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠MOK, затем ∠NOK в градусах (два числа через пробел):", "ans": [30, 15]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [111]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "18": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DE (в см, только число):", "ans": [39]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [63, 117]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [15, 21, 21]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠COE, затем ∠DOE в градусах (два числа через пробел):", "ans": [42, 92]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [12]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "19": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка CB (в см, только число):", "ans": [15]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [60, 120]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы BM (в см, только число):", "ans": [5]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠KLM, затем ∠MLP в градусах (два числа через пробел):", "ans": [68, 17]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [13]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "20": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка TR (в см, только число):", "ans": [6]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [61, 119]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [13, 13, 21]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠XYT, затем ∠TYZ в градусах (два числа через пробел):", "ans": [44, 62]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [114]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "21": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка KM (в см, только число):", "ans": [1]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [62, 118]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы EP (в см, только число):", "ans": [7]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠AOC, затем ∠BOC в градусах (два числа через пробел):", "ans": [38, 19]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [15]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "22": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка SO (в см, только число):", "ans": [24]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [59, 121]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [9, 12, 12]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠MOK, затем ∠NOK в градусах (два числа через пробел):", "ans": [46, 68]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [16]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "23": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DC (в см, только число):", "ans": [19]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [64, 116]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы QS (в см, только число):", "ans": [9]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠COE, затем ∠DOE в градусах (два числа через пробел):", "ans": [84, 21]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [117]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "24": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка YZ (в см, только число):", "ans": [10]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [57, 123]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [10, 10, 15]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠KLM, затем ∠MLP в градусах (два числа через пробел):", "ans": [48, 74]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [18]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "25": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка MK (в см, только число):", "ans": [11]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [66, 114]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы BM (в см, только число):", "ans": [11]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠XYT, затем ∠TYZ в градусах (два числа через пробел):", "ans": [46, 23]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [7]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "26": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DE (в см, только число):", "ans": [36]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [55, 125]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [13, 20, 20]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠AOC, затем ∠BOC в градусах (два числа через пробел):", "ans": [50, 80]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [120]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "27": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка CB (в см, только число):", "ans": [23]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [68, 112]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы EP (в см, только число):", "ans": [13]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠MOK, затем ∠NOK в градусах (два числа через пробел):", "ans": [100, 25]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [21]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "28": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка TR (в см, только число):", "ans": [5]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [53, 127]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [10, 10, 19]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠COE, затем ∠DOE в градусах (два числа через пробел):", "ans": [52, 86]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [10]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "29": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка KM (в см, только число):", "ans": [21]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [70, 110]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы QS (в см, только число):", "ans": [6]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠KLM, затем ∠MLP в градусах (два числа через пробел):", "ans": [54, 27]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [123]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "30": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка SO (в см, только число):", "ans": [21]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [51, 129]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [17, 21, 21]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠XYT, затем ∠TYZ в градусах (два числа через пробел):", "ans": [54, 92]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [10]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "31": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DC (в см, только число):", "ans": [12]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [72, 108]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы BM (в см, только число):", "ans": [8]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠AOC, затем ∠BOC в градусах (два числа через пробел):", "ans": [116, 29]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [13]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "32": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка YZ (в см, только число):", "ans": [9]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [49, 131]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [7, 7, 13]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠MOK, затем ∠NOK в градусах (два числа через пробел):", "ans": [26, 68]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [126]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "33": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка MK (в см, только число):", "ans": [2]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [74, 106]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы EP (в см, только число):", "ans": [10]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠COE, затем ∠DOE в градусах (два числа через пробел):", "ans": [30, 15]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [13]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "34": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DE (в см, только число):", "ans": [33]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [47, 133]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [11, 19, 19]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠KLM, затем ∠MLP в градусах (два числа через пробел):", "ans": [28, 74]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [16]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "35": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка CB (в см, только число):", "ans": [34]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [76, 104]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы QS (в см, только число):", "ans": [12]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠XYT, затем ∠TYZ в градусах (два числа через пробел):", "ans": [68, 17]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [129]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "36": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка TR (в см, только число):", "ans": [13]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [80, 100]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [14, 14, 17]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠AOC, затем ∠BOC в градусах (два числа через пробел):", "ans": [30, 80]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [16]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "37": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка KM (в см, только число):", "ans": [12]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [78, 102]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы BM (в см, только число):", "ans": [5]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠MOK, затем ∠NOK в градусах (два числа через пробел):", "ans": [38, 19]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [7]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}], "38": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка SO (в см, только число):", "ans": [18]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [78, 102]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [15, 20, 20]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠COE, затем ∠DOE в градусах (два числа через пробел):", "ans": [32, 50]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и градусную меру ∠OAC:", "crit": "1", "ans": [132]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ACD = △CAE по I признаку (AE = CD, ∠A = ∠C, AC — общая)", "△ABD = △CBE по III признаку (по трём сторонам)", "△ACD = △CAE по II признаку (по стороне и двум прилежащим углам)", "△AOE = △COD по II признаку (по вертикальным углам)"], "correct": 0}], "39": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка DC (в см, только число):", "ans": [20]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [42, 138]}, {"type": "single", "prompt": "Задание 3. Введите длину медианы EP (в см, только число):", "ans": [7]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠KLM, затем ∠MLP в градусах (два числа через пробел):", "ans": [84, 21]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны BC (в см):", "crit": "2", "ans": [19]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△ABM = △CBK по I признаку (AB = BC, ∠A = ∠C, AM = CK) ⇒ BM = BK", "△ABK = △CBM по II признаку (по стороне и двум углам)", "△ABM = △CBK по III признаку (по трём сторонам)", "△MBK — равносторонний по условию задачи"], "correct": 0}], "40": [{"type": "single", "prompt": "Задание 1. Введите длину отрезка YZ (в см, только число):", "ans": [8]}, {"type": "pair_sorted", "prompt": "Задание 2. Введите градусные меры меньшего и большего из образовавшихся углов (два числа через пробел):", "ans": [76, 104]}, {"type": "triple_sorted", "prompt": "Задание 3. Введите три стороны треугольника в см (три числа через пробел):", "ans": [14, 14, 21]}, {"type": "pair_ordered", "prompt": "Задание 4. Введите сначала ∠XYT, затем ∠TYZ в градусах (два числа через пробел):", "ans": [34, 56]}, {"type": "crit_and_num", "prompt": "Задание 5. Укажите признак равенства треугольников и длину стороны AB (в см):", "crit": "1", "ans": [10]}, {"type": "choice", "prompt": "Задание 6 (оформите полное доказательство на бланке!). Выберите верное ключевое утверждение для доказательства:", "options": ["△AMC = △CKA по I признаку (AM = CK, ∠A = ∠C, AC — общая)", "△ABM = △CBK по II признаку (BM = BK, ∠B — общий)", "△AMC = △CKA по III признаку (по трём сторонам)", "△ABK = △CBM по II признаку (по стороне и двум углам)"], "correct": 0}]};
+  const TASK_MAX_POINTS = [1, 1, 2, 2, 2, 3];
+  const MAX_ATTEMPTS = 3;
+  const TOTAL_WORK_SECONDS = 40 * 60;
+
+  let selectedVariant = null;
+  let studentName = "";
+  let studentClass = "";
+  let isStarted = false;
+  let isFinished = false;
+  let currentStep = 0;
+  let exitCount = 0;
+  let totalSeconds = TOTAL_WORK_SECONDS;
+  let timerInterval = null;
+  let attemptsPerTask = [0, 0, 0, 0, 0, 0];
+  let taskStatus = ["pending", "pending", "pending", "pending", "pending", "pending"];
+  let earnedPointsPerTask = [0, 0, 0, 0, 0, 0];
+  let isTransitioning = false;
+
+  const grid = document.getElementById("variantsGrid");
+  for (let v = 1; v <= 40; v++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "var-btn";
+    btn.textContent = v;
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".var-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedVariant = v;
+      document.getElementById("startError").classList.add("hidden");
+    });
+    grid.appendChild(btn);
+  }
+
+  document.getElementById("startBtn").addEventListener("click", () => {
+    studentName = document.getElementById("studentName").value.trim();
+    studentClass = document.getElementById("studentClass").value.trim();
+    const errEl = document.getElementById("startError");
+
+    if (!studentName || !studentClass) {
+      errEl.textContent = "Пожалуйста, введите вашу Фамилию, Имя и Класс.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    if (!selectedVariant) {
+      errEl.textContent = "Пожалуйста, выберите номер вашего варианта (от 1 до 40).";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    errEl.classList.add("hidden");
+    isStarted = true;
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("quizScreen").classList.remove("hidden");
+    startTimer();
+    renderTask();
+  });
+
+  function startTimer() {
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      if (isFinished) return;
+      totalSeconds--;
+      updateTimerDisplay();
+      if (totalSeconds <= 0) {
+        clearInterval(timerInterval);
+        finishTest("Время вышло!");
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.max(0, Math.floor(totalSeconds / 60));
+    const s = Math.max(0, totalSeconds % 60);
+    const badge = document.getElementById("timerBadge");
+    badge.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    if (totalSeconds <= 300) {
+      badge.classList.add("danger");
+    } else if (totalSeconds <= 600) {
+      badge.classList.add("warn");
+    }
+  }
+
+  function handlePageExit() {
+    if (!isStarted || isFinished) return;
+    exitCount++;
+    const exitBadge = document.getElementById("exitBadge");
+    exitBadge.textContent = `Выходы: ${exitCount}/3`;
+    if (exitCount === 1) {
+      exitBadge.classList.add("warn");
+      document.getElementById("exitModalText").innerHTML =
+        "Вы покинули вкладку с работой (<strong>1-й выход из 3</strong>).<br>Это последнее предупреждение! При повторном выходе отметка будет снижена на 1 балл.";
+      document.getElementById("exitModal").classList.remove("hidden");
+    } else if (exitCount === 2) {
+      exitBadge.classList.remove("warn");
+      exitBadge.classList.add("danger");
+      document.getElementById("exitModalText").innerHTML =
+        "Зафиксирован <strong>2-й выход из 3</strong>!<br>Итоговая отметка будет снижена на <strong>1 балл</strong>. Следующий выход приведёт к автоматической блокировке и отметке «2».";
+      document.getElementById("exitModal").classList.remove("hidden");
+    } else if (exitCount >= 3) {
+      exitBadge.classList.add("danger");
+      document.getElementById("exitModal").classList.add("hidden");
+      document.getElementById("skipModal").classList.add("hidden");
+      finishTest("Работа заблокирована за 3 выхода со страницы (отметка «2»).", true);
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) handlePageExit();
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => {
+    document.getElementById("exitModal").classList.add("hidden");
+  });
+
+  document.getElementById("skipBtn").addEventListener("click", () => {
+    if (isTransitioning || isFinished) return;
+    document.getElementById("skipModal").classList.remove("hidden");
+  });
+
+  document.getElementById("cancelSkipBtn").addEventListener("click", () => {
+    document.getElementById("skipModal").classList.add("hidden");
+  });
+
+  document.getElementById("confirmSkipBtn").addEventListener("click", () => {
+    document.getElementById("skipModal").classList.add("hidden");
+    if (isTransitioning || isFinished) return;
+    isTransitioning = true;
+    taskStatus[currentStep] = "skipped";
+    earnedPointsPerTask[currentStep] = 0;
+    showFeedback("⏭ Задание пропущено (0 баллов). Переходим дальше...", "skip");
+    setTimeout(() => {
+      currentStep++;
+      isTransitioning = false;
+      if (currentStep < 6) {
+        renderTask();
+      } else {
+        finishTest("🎉 Проверочная работа завершена!");
+      }
+    }, 650);
+  });
+
+  function updateAttemptsDisplay() {
+    const left = Math.max(0, MAX_ATTEMPTS - attemptsPerTask[currentStep]);
+    const tag = document.getElementById("attemptsTag");
+    tag.textContent = `Попыток осталось: ${left} из ${MAX_ATTEMPTS}`;
+    if (left <= 1) {
+      tag.classList.add("low");
+    } else {
+      tag.classList.remove("low");
+    }
+  }
+
+  function renderTask() {
+    const task = VARIANTS[String(selectedVariant)][currentStep];
+    document.getElementById("stationTitle").textContent =
+      `Задание ${currentStep + 1} из 6 • Вариант №${selectedVariant}`;
+    updateAttemptsDisplay();
+
+    const dots = document.querySelectorAll("#progressDots .dot");
+    dots.forEach((d, i) => {
+      d.className = "dot";
+      if (i < currentStep) {
+        if (taskStatus[i] === "solved") d.classList.add("done");
+        else if (taskStatus[i] === "failed") d.classList.add("failed");
+        else d.classList.add("skipped");
+      }
+      if (i === currentStep) d.classList.add("active");
+    });
+
+    document.getElementById("taskPrompt").textContent = task.prompt;
+    const area = document.getElementById("inputArea");
+    const fb = document.getElementById("taskFeedback");
+    fb.classList.add("hidden");
+    area.innerHTML = "";
+
+    if (task.type === "single" || task.type === "pair_sorted" || task.type === "pair_ordered" || task.type === "triple_sorted") {
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.id = "answerInput";
+      inp.placeholder = task.type === "single" ? "Введите число..." : "Введите числа через пробел...";
+      inp.autocomplete = "off";
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("checkBtn").click();
+      });
+      area.appendChild(inp);
+      setTimeout(() => inp.focus(), 50);
+    } else if (task.type === "crit_and_num") {
+      const row = document.createElement("div");
+      row.className = "crit-row";
+
+      const sel = document.createElement("select");
+      sel.id = "critSelect";
+      sel.innerHTML = `
+        <option value="">-- Выберите признак равенства --</option>
+        <option value="1">I признак (по двум сторонам и углу между ними)</option>
+        <option value="2">II признак (по стороне и двум прилежащим углам)</option>
+        <option value="3">III признак (по трём сторонам)</option>
+      `;
+
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.id = "answerInput";
+      inp.placeholder = "Введите найденное число...";
+      inp.autocomplete = "off";
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("checkBtn").click();
+      });
+
+      row.appendChild(sel);
+      row.appendChild(inp);
+      area.appendChild(row);
+    } else if (task.type === "choice") {
+      const indices = task.options.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      indices.forEach((origIdx) => {
+        const lbl = document.createElement("label");
+        lbl.className = "choice-item";
+        lbl.innerHTML = `<input type="radio" name="choiceOpt" value="${origIdx}"> <span>${task.options[origIdx]}</span>`;
+        area.appendChild(lbl);
+      });
+    }
+  }
+
+  function parseNumbers(str) {
+    const matches = str.match(/-?\d+/g);
+    return matches ? matches.map(Number) : [];
+  }
+
+  function arraysEqual(a, b) {
+    if (a.length !== b.length) return false;
+    return a.every((val, idx) => val === b[idx]);
+  }
+
+  document.getElementById("checkBtn").addEventListener("click", () => {
+    if (isTransitioning || isFinished) return;
+    const task = VARIANTS[String(selectedVariant)][currentStep];
+    let isCorrect = false;
+
+    if (task.type === "single") {
+      const nums = parseNumbers(document.getElementById("answerInput").value);
+      if (nums.length !== 1) {
+        showFeedback("Введите одно целое число.", "err");
+        return;
+      }
+      attemptsPerTask[currentStep]++;
+      isCorrect = (nums[0] === task.ans[0]);
+    } else if (task.type === "pair_sorted") {
+      const nums = parseNumbers(document.getElementById("answerInput").value);
+      if (nums.length !== 2) {
+        showFeedback("Введите два числа через пробел (меньший и больший угол).", "err");
+        return;
+      }
+      attemptsPerTask[currentStep]++;
+      nums.sort((a, b) => a - b);
+      isCorrect = arraysEqual(nums, task.ans);
+    } else if (task.type === "pair_ordered") {
+      const nums = parseNumbers(document.getElementById("answerInput").value);
+      if (nums.length !== 2) {
+        showFeedback("Введите два числа в указанном в задании порядке.", "err");
+        return;
+      }
+      attemptsPerTask[currentStep]++;
+      isCorrect = arraysEqual(nums, task.ans);
+    } else if (task.type === "triple_sorted") {
+      const nums = parseNumbers(document.getElementById("answerInput").value);
+      if (nums.length !== 3) {
+        showFeedback("Введите три числа через пробел (длины трёх сторон треугольника).", "err");
+        return;
+      }
+      attemptsPerTask[currentStep]++;
+      nums.sort((a, b) => a - b);
+      isCorrect = arraysEqual(nums, task.ans);
+    } else if (task.type === "crit_and_num") {
+      const crit = document.getElementById("critSelect").value;
+      const nums = parseNumbers(document.getElementById("answerInput").value);
+      if (!crit || nums.length !== 1) {
+        showFeedback("Выберите признак равенства треугольников и введите найденное число.", "err");
+        return;
+      }
+      attemptsPerTask[currentStep]++;
+      isCorrect = (crit === task.crit && nums[0] === task.ans[0]);
+    } else if (task.type === "choice") {
+      const selected = document.querySelector('input[name="choiceOpt"]:checked');
+      if (!selected) {
+        showFeedback("Выберите один из вариантов ответа.", "err");
+        return;
+      }
+      attemptsPerTask[currentStep]++;
+      isCorrect = (Number(selected.value) === task.correct);
+    }
+
+    updateAttemptsDisplay();
+
+    if (isCorrect) {
+      isTransitioning = true;
+      taskStatus[currentStep] = "solved";
+      const maxP = TASK_MAX_POINTS[currentStep];
+      earnedPointsPerTask[currentStep] = attemptsPerTask[currentStep] === 1 ? maxP : Math.max(1, Math.floor(maxP / 2));
+      showFeedback(`✅ Верно! Начислено баллов: ${earnedPointsPerTask[currentStep]}. Переходим к следующему заданию...`, "ok");
+      setTimeout(() => {
+        currentStep++;
+        isTransitioning = false;
+        if (currentStep < 6) {
+          renderTask();
+        } else {
+          finishTest("🎉 Проверочная работа завершена!");
+        }
+      }, 750);
+    } else {
+      const left = MAX_ATTEMPTS - attemptsPerTask[currentStep];
+      if (left <= 0) {
+        isTransitioning = true;
+        taskStatus[currentStep] = "failed";
+        earnedPointsPerTask[currentStep] = 0;
+        showFeedback("⛔ Все 3 попытки исчерпаны! Задание закрыто с 0 баллов. Переходим дальше...", "err");
+        setTimeout(() => {
+          currentStep++;
+          isTransitioning = false;
+          if (currentStep < 6) {
+            renderTask();
+          } else {
+            finishTest("🎉 Проверочная работа завершена!");
+          }
+        }, 1200);
+      } else {
+        showFeedback(`❌ Неверно. Осталось попыток: ${left} из ${MAX_ATTEMPTS}. Проверьте вычисления на черновике.`, "err");
+      }
+    }
+  });
+
+  function showFeedback(msg, kind) {
+    const fb = document.getElementById("taskFeedback");
+    fb.textContent = msg;
+    fb.className = `feedback ${kind}`;
+    fb.classList.remove("hidden");
+  }
+
+  function calculateGrade(points, blocked) {
+    if (blocked) return 2;
+    let grade = 2;
+    if (points >= 10) grade = 5;
+    else if (points >= 8) grade = 4;
+    else if (points >= 6) grade = 3;
+    if (exitCount >= 2 && grade > 2) {
+      grade -= 1;
+    }
+    return grade;
+  }
+
+  function finishTest(headingText, blocked = false) {
+    if (isFinished) return;
+    isFinished = true;
+    clearInterval(timerInterval);
+
+    document.getElementById("quizScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    document.getElementById("resultHeading").textContent = headingText;
+
+    const totalPoints = blocked ? 0 : earnedPointsPerTask.reduce((a, b) => a + b, 0);
+    const grade = calculateGrade(totalPoints, blocked);
+
+    let penaltyNote = "";
+    if (blocked) penaltyNote = " (блокировка за 3 выхода)";
+    else if (exitCount === 2) penaltyNote = " (снижена на 1 балл за 2 выхода)";
+
+    document.getElementById("finalScoreBadge").textContent =
+      `Баллы: ${totalPoints} / 11 • Предв. отметка: «${grade}»${penaltyNote}`;
+
+    const tbody = document.getElementById("summaryBody");
+    tbody.innerHTML = "";
+    const taskNames = [
+      "Отрезки",
+      "Смежные и вертикальные углы",
+      "Равнобедренный треугольник",
+      "Углы и луч внутри угла",
+      "Признаки равенства △ + вычисление",
+      "Доказательство (ключевой шаг)"
+    ];
+    for (let i = 0; i < 6; i++) {
+      const tr = document.createElement("tr");
+      const pts = blocked ? 0 : earnedPointsPerTask[i];
+      let statusLabel = "Не решено";
+      if (taskStatus[i] === "solved") statusLabel = `Решено (попыток: ${attemptsPerTask[i]})`;
+      else if (taskStatus[i] === "failed") statusLabel = "Закрыто (3/3 попыток)";
+      else if (taskStatus[i] === "skipped") statusLabel = "Пропущено";
+
+      tr.innerHTML = `
+        <td><strong>${i + 1}</strong></td>
+        <td>${taskNames[i]}</td>
+        <td>${statusLabel}</td>
+        <td><strong>${pts}</strong> / ${TASK_MAX_POINTS[i]}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    sendResultsToTeacher(totalPoints, grade, blocked);
+  }
+
+  function sendResultsToTeacher(totalPoints, grade, blocked) {
+    const statusEl = document.getElementById("sendStatus");
+    const elapsedSec = TOTAL_WORK_SECONDS - Math.max(0, totalSeconds);
+    const mins = Math.floor(elapsedSec / 60);
+    const secs = elapsedSec % 60;
+
+    const payload = {
+      testTitle: "Геометрия 7 класс (1 полугодие)",
+      studentName: studentName,
+      studentClass: studentClass,
+      variant: selectedVariant,
+      score: totalPoints,
+      maxScore: 11,
+      grade: grade,
+      exits: exitCount,
+      blocked: blocked ? "ДА" : "НЕТ",
+      timeSpent: `${mins} мин ${secs} сек`,
+      details: earnedPointsPerTask.map((p, i) => {
+        if (taskStatus[i] === "skipped") return "пропуск";
+        if (taskStatus[i] === "failed") return "0 (3 поп.)";
+        return p;
+      }).join(", ")
+    };
+
+    const bodyStr = JSON.stringify(payload);
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: bodyStr
+    })
+    .then(() => {
+      statusEl.textContent = "✅ Результат успешно отправлен в ведомость учителя!";
+      statusEl.style.color = "#188038";
+    })
+    .catch(() => {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([bodyStr], { type: "text/plain;charset=utf-8" });
+        navigator.sendBeacon(SCRIPT_URL, blob);
+      }
+      statusEl.textContent = "✅ Данные переданы. Покажите этот экран учителю при необходимости.";
+      statusEl.style.color = "#188038";
+    });
+  }
+</script>
+</body>
+</html>
